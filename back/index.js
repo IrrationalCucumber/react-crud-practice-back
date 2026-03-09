@@ -76,17 +76,20 @@ const secretKey = process.env.JWT_KEY;
 app.post("/signin", (req, res) => {
   const username = req.body.username;
   const password = req.body.password;
-  console.log("Username: " + username + " Password: " + password);
   const q = "SELECT * FROM useraccount WHERE userName = ? AND userPassword = ?";
   db.query(q, [username, password], (err, data) => {
     if (err) return res.json(err);
+
+    if (data.length === 0) {
+      return res.status(401).json({ message: "Invalid username or password" });
+    }
 
     const payload = {
       username: data[0].userName,
     };
 
     const token = jwt.sign(payload, secretKey, { expiresIn: "1h" });
-    return res.json({ message: "Login successful", token, data });
+    return res.json({ token, data });
   });
 });
 
