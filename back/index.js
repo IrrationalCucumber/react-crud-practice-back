@@ -1,6 +1,6 @@
 const cors = require("cors");
 const express = require("express");
-const db = require("./dbConfig");
+const db = require("./Config/dbConfig.js");
 const bcrypt = require("bcrypt");
 const saltRnd = 10;
 const jwt = require("jsonwebtoken");
@@ -109,5 +109,13 @@ app.post("/signup", (res, req) => {
       return res.status(500).json(err);
     }
     res.json("Success");
+  });
+});
+//verify token
+const verifyToken = require("./Config/verifyToken.js");
+app.get("/home", verifyToken, (req, res) => {
+  res.json({
+    message: "Protected data",
+    userName: req.userName,
   });
 });
