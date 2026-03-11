@@ -86,6 +86,7 @@ app.post("/signin", (req, res) => {
 
     const payload = {
       username: data[0].userName,
+      type: data[0].userType,
     };
 
     const token = jwt.sign(payload, secretKey, { expiresIn: "1h" });
